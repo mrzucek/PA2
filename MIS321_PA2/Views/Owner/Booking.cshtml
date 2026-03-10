@@ -1,0 +1,24 @@
+@{ ViewBag.Title = "Book Session"; var s = ViewBag.Session as Dictionary<string, object?>; var schedules = ViewBag.Schedules as List<Dictionary<string, object?>>; var pets = ViewBag.Pets as List<Dictionary<string, object?>>; var inlineAds = ViewBag.InlineAds as List<Dictionary<string, object?>>; }
+<h1 class="h3 mb-3">Book: @s!.Str("title")</h1>
+<div class="row g-4"><div class="col-lg-8"><div class="card border-0 shadow-sm"><div class="card-body">
+    <p class="mb-1">Trainer: <strong>@s.Str("trainerName")</strong></p>
+    <p class="mb-1">Type: <span class="badge text-bg-secondary text-capitalize">@s.Str("type")</span></p>
+    <p class="mb-3">Price: <strong>$@($"{s.Dbl("price"):F2}")</strong> (LTS commission 3%: $@($"{s.Dbl("price")*0.03:F2}"))</p>
+    @if (!s.IsNull("breedRestrictions") && s.Str("breedRestrictions").Length>0) { <div class="alert alert-warning py-2">Breed restrictions: @s.Str("breedRestrictions")</div> }
+    <form method="POST" action="/owner/booking" class="row g-3">
+        <input type="hidden" name="sessionId" value="@s.Int("id")"/>
+        <div class="col-md-12"><label class="form-label">Select Schedule</label><select name="scheduleId" class="form-select" required>
+        @foreach (var sl in schedules!) { <option value="@sl.Int("id")">@sl.Str("date") - @sl.Str("startTime") to @sl.Str("endTime")</option> }
+        </select></div>
+        <div class="col-md-12"><label class="form-label">Select Pet</label><select name="petId" class="form-select" required>
+        @foreach (var p in pets!) { <option value="@p.Int("id")">@p.Str("name") (@p.Str("breed"))</option> }
+        </select></div>
+        <div class="col-md-12"><button class="btn btn-lts">Confirm Booking</button></div>
+    </form>
+</div></div>
+@if (inlineAds?.Count > 0) { <div class="mt-3">@foreach (var ad in inlineAds) {
+<div class="card border-0 shadow-sm mb-2"><div class="card-body py-2 d-flex justify-content-between align-items-center">
+    <div><small class="text-muted d-block">Sponsored</small><strong>@ad.Str("productName")</strong></div>
+    <a class="btn btn-sm btn-outline-secondary" target="_blank" href="@ad.Str("linkURL")">View</a>
+</div></div>}</div>}
+</div></div>

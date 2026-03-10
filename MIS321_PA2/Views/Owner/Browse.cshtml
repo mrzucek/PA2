@@ -1,0 +1,33 @@
+@{ ViewBag.Title = "Browse Lessons"; var sessions = ViewBag.Sessions as List<Dictionary<string, object?>>; var trainers = ViewBag.Trainers as List<Dictionary<string, object?>>; var breeds = ViewBag.Breeds as List<Dictionary<string, object?>>; var f = ViewBag.Filters as Dictionary<string, string?>; }
+<div class="row g-4"><div class="col-lg-9">
+<h1 class="h3 mb-3">Browse Lessons</h1>
+<form class="card border-0 shadow-sm mb-4" method="GET" action="/owner/browse" id="browseFilters"><div class="card-body row g-3">
+    <div class="col-md-3"><label class="form-label">Breed</label><select name="breed" class="form-select"><option value="">Any</option>
+    @foreach (var b in breeds!) { <option value="@b.Str("breed")" @(f?["breed"]==b.Str("breed")?"selected":"")>@b.Str("breed")</option> }
+    </select></div>
+    <div class="col-md-2"><label class="form-label">Type</label><select name="type" class="form-select"><option value="">Any</option><option value="group" @(f?["type"]=="group"?"selected":"")>Group</option><option value="individual" @(f?["type"]=="individual"?"selected":"")>Individual</option></select></div>
+    <div class="col-md-3"><label class="form-label">Trainer</label><select name="trainerId" class="form-select"><option value="">Any</option>
+    @foreach (var t in trainers!) { <option value="@t.Int("id")" @(f?["trainerId"]==t.Int("id").ToString()?"selected":"")>@t.Str("name")</option> }
+    </select></div>
+    <div class="col-md-2"><label class="form-label">Min Price</label><input class="form-control" type="number" name="minPrice" value="@(f?["minPrice"])"/></div>
+    <div class="col-md-2"><label class="form-label">Max Price</label><input class="form-control" type="number" name="maxPrice" value="@(f?["maxPrice"])"/></div>
+    <div class="col-md-3"><label class="form-label">Day</label><select name="dayOfWeek" class="form-select"><option value="">Any</option>
+    @foreach (var d in new[]{"Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"}) { <option value="@d" @(f?["dayOfWeek"]==d?"selected":"")>@d</option> }
+    </select></div>
+    <div class="col-md-12"><button class="btn btn-lts">Apply Filters</button></div>
+</div></form>
+<div class="row g-3">
+@foreach (var s in sessions!) {
+<div class="col-md-6"><div class="card border-0 shadow-sm h-100"><div class="card-body">
+    <div class="d-flex justify-content-between"><h2 class="h5">@s.Str("title")</h2><span class="badge text-bg-secondary text-capitalize">@s.Str("type")</span></div>
+    <p class="text-muted small mb-2">@s.Str("trainerName") • Rating @($"{s.Dbl("avgRating"):F1}")</p>
+    <p class="mb-1">$@($"{s.Dbl("price"):F2}") • @s.Int("durationMinutes") mins</p>
+    <p class="small mb-2">Min Enrollment: @s.Int("minEnrollment") | Capacity: @s.Int("maxCapacity")</p>
+    @if (!s.IsNull("breedRestrictions") && s.Str("breedRestrictions").Length > 0) { <p class="small text-warning mb-2">Breed restriction: @s.Str("breedRestrictions")</p> }
+    <a class="btn btn-sm btn-lts" href="/owner/booking/@s.Int("id")">Book</a>
+</div></div></div>}
+</div>
+</div>
+@await Html.PartialAsync("_AdSidebar")
+</div>
+<script src="/js/browse.js"></script>

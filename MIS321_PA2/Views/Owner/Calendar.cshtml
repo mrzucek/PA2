@@ -1,0 +1,5 @@
+@{ ViewBag.Title = "Calendar"; var events = ViewBag.Events as List<Dictionary<string, object?>>; }
+<h1 class="h3 mb-3">Calendar View</h1>
+<div class="card border-0 shadow-sm"><div class="card-body"><div id="calendar" class="calendar-grid"></div></div></div>
+<script>window.calendarEvents = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(events!.Select(e => new { date=e.Str("date"),startTime=e.Str("startTime"),endTime=e.Str("endTime"),title=e.Str("title"),trainerName=e.Str("trainerName"),type=e.Str("type") })));</script>
+<script src="/js/calendar.js"></script>

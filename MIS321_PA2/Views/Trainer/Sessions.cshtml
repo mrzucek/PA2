@@ -1,0 +1,30 @@
+@{ ViewBag.Title = "Sessions & Packages"; var sessions = ViewBag.Sessions as List<Dictionary<string, object?>>; var packages = ViewBag.Packages as List<Dictionary<string, object?>>; }
+<h1 class="h3 mb-3">Sessions & Packages</h1>
+<div class="row g-4"><div class="col-lg-6">
+<div class="card border-0 shadow-sm mb-4"><div class="card-body"><h2 class="h5">Create Session</h2>
+<form method="POST" action="/trainer/sessions/create" class="row g-2">
+    <div class="col-md-12"><input class="form-control" name="title" placeholder="Title" required/></div>
+    <div class="col-md-12"><textarea class="form-control" name="description" placeholder="Description"></textarea></div>
+    <div class="col-md-4"><select class="form-select" name="type" required><option value="group">Group</option><option value="individual">Individual</option></select></div>
+    <div class="col-md-4"><input class="form-control" type="number" min="30" step="0.01" name="price" placeholder="Price ($30+)" required/></div>
+    <div class="col-md-4"><input class="form-control" type="number" min="60" step="30" name="durationMinutes" value="60" placeholder="Duration"/></div>
+    <div class="col-md-4"><input class="form-control" type="number" min="1" name="minEnrollment" value="3"/></div>
+    <div class="col-md-4"><input class="form-control" type="number" min="1" name="maxCapacity" value="10"/></div>
+    <div class="col-md-12"><input class="form-control" name="breedRestrictions" placeholder="Breed restrictions (comma separated)"/></div>
+    <div class="col-md-12"><button class="btn btn-lts">Create Session</button></div>
+</form></div></div>
+<div class="card border-0 shadow-sm"><div class="card-body"><h2 class="h5">Create Package</h2>
+<form method="POST" action="/trainer/packages/create" class="row g-2">
+    <div class="col-md-12"><select class="form-select" name="sessionId" required>@foreach(var s in sessions!){<option value="@s.Int("id")">@s.Str("title") ($@($"{s.Dbl("price"):F2}"))</option>}</select></div>
+    <div class="col-md-12"><input class="form-control" name="name" placeholder="Package Name" required/></div>
+    <div class="col-md-12"><input class="form-control" name="description" placeholder="Description"/></div>
+    <div class="col-md-6"><input class="form-control" type="number" min="2" name="sessionsIncluded" value="5"/></div>
+    <div class="col-md-6"><input class="form-control" type="number" min="0" max="80" name="discountPercent" value="20"/></div>
+    <div class="col-md-12"><button class="btn btn-outline-primary">Create Package</button></div>
+</form></div></div></div>
+<div class="col-lg-6">
+<div class="card border-0 shadow-sm mb-4"><div class="card-body"><h2 class="h5">My Sessions</h2>
+<ul class="list-group list-group-flush">@foreach(var s in sessions!){<li class="list-group-item"><strong>@s.Str("title")</strong> • @s.Str("type") • $@($"{s.Dbl("price"):F2}") • status: @s.Str("status")</li>}</ul></div></div>
+<div class="card border-0 shadow-sm"><div class="card-body"><h2 class="h5">My Packages</h2>
+<ul class="list-group list-group-flush">@foreach(var p in packages!){<li class="list-group-item"><strong>@p.Str("name")</strong> • @p.Str("sessionTitle") • $@($"{p.Dbl("totalPrice"):F2}")</li>}</ul></div></div>
+</div></div>

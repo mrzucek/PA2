@@ -1,0 +1,7 @@
+@{ ViewBag.Title = "Pet Report"; var rows = ViewBag.Rows as List<Dictionary<string, object?>>; }
+<h1 class="h3 mb-3">Pet Report</h1>
+@await Html.PartialAsync("_ReportFilters")
+<div class="card border-0 shadow-sm"><div class="card-body table-responsive"><table class="table">
+<thead><tr><th>Breed</th><th>Total Pets</th><th>Spayed/Neutered</th><th>Owners</th></tr></thead><tbody>
+@foreach(var r in rows!){<tr><td>@r.Str("breed")</td><td>@r.Int("totalPets")</td><td>@r.Int("spayedNeuteredCount")</td><td>@r.Int("ownerCount")</td></tr>}
+</tbody></table></div></div><script src="/js/reports.js"></script>

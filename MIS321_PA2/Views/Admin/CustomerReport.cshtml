@@ -1,0 +1,7 @@
+@{ ViewBag.Title = "Repeat Customer Report"; var rows = ViewBag.Rows as List<Dictionary<string, object?>>; }
+<h1 class="h3 mb-3">Repeat Customer Report</h1>
+@await Html.PartialAsync("_ReportFilters")
+<div class="card border-0 shadow-sm"><div class="card-body table-responsive"><table class="table">
+<thead><tr><th>Owner</th><th>Email</th><th>Bookings</th><th>Total Spending</th></tr></thead><tbody>
+@foreach(var r in rows!){<tr><td>@r.Str("ownerName")</td><td>@r.Str("email")</td><td>@r.Int("bookingCount")</td><td>$@($"{r.Dbl("totalSpending"):F2}")</td></tr>}
+</tbody></table></div></div><script src="/js/reports.js"></script>

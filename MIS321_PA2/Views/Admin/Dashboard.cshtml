@@ -1,0 +1,8 @@
+@{ ViewBag.Title = "Admin Dashboard"; }
+<h1 class="h3 mb-3">Admin Dashboard</h1>
+<div class="row g-3">
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><small class="text-muted">Total Bookings</small><h3>@ViewBag.TotalBookings</h3></div></div>
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><small class="text-muted">Revenue</small><h3>$@($"{ViewBag.TotalRevenue:F2}")</h3></div></div>
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><small class="text-muted">Active Trainers</small><h3>@ViewBag.ActiveTrainers</h3></div></div>
+    <div class="col-md-3"><div class="card border-0 shadow-sm p-3"><small class="text-muted">Registered Pets</small><h3>@ViewBag.TotalPets</h3></div></div>
+</div>

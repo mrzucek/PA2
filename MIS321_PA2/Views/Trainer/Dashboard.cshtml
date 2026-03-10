@@ -1,0 +1,8 @@
+@{ ViewBag.Title = "Trainer Dashboard"; var upcoming = ViewBag.Upcoming as List<Dictionary<string, object?>>; var recent = ViewBag.RecentBookings as List<Dictionary<string, object?>>; }
+<h1 class="h3 mb-3">Trainer Dashboard</h1>
+<div class="row g-3 mb-4"><div class="col-md-4"><div class="card border-0 shadow-sm p-3"><small class="text-muted">Average Rating</small><h3>@($"{ViewBag.AvgRating:F2}")</h3></div></div></div>
+<div class="row g-4"><div class="col-lg-6"><div class="card border-0 shadow-sm"><div class="card-body"><h2 class="h5">Upcoming Sessions</h2>
+<ul class="list-group list-group-flush">@foreach(var u in upcoming!){<li class="list-group-item"><strong>@u.Str("title")</strong> — @u.Str("date") @u.Str("startTime") to @u.Str("endTime")</li>}</ul>
+</div></div></div><div class="col-lg-6"><div class="card border-0 shadow-sm"><div class="card-body"><h2 class="h5">Recent Bookings</h2>
+<ul class="list-group list-group-flush">@foreach(var b in recent!){<li class="list-group-item">@b.Str("ownerName") booked <strong>@b.Str("title")</strong> for @(b.IsNull("petName")?"-":b.Str("petName")) (<span class="text-capitalize">@b.Str("status")</span>)</li>}</ul>
+</div></div></div></div>

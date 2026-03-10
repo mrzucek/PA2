@@ -1,0 +1,11 @@
+@{ ViewBag.Title = "My Profile"; var p = ViewBag.Profile as Dictionary<string, object?>; }
+<h1 class="h3 mb-3">My Profile</h1>
+<div class="card border-0 shadow-sm"><div class="card-body">
+<form method="POST" action="/owner/profile" class="row g-3">
+    <div class="col-md-6"><label class="form-label">First Name</label><input class="form-control" name="firstName" value="@p!.Str("firstName")" required/></div>
+    <div class="col-md-6"><label class="form-label">Last Name</label><input class="form-control" name="lastName" value="@p.Str("lastName")" required/></div>
+    <div class="col-md-6"><label class="form-label">Email</label><input class="form-control" value="@p.Str("email")" disabled/></div>
+    <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" name="phone" value="@p.Str("phone")"/></div>
+    <div class="col-md-12"><label class="form-label">Address</label><input class="form-control" name="address" value="@p.Str("address")"/></div>
+    <div class="col-md-12"><button class="btn btn-lts">Save Profile</button></div>
+</form></div></div>

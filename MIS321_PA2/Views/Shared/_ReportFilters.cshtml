@@ -1,0 +1,29 @@
+@{
+    var f = ViewBag.Filters as Dictionary<string, string?>;
+    var trainers = ViewBag.Trainers as List<Dictionary<string, object?>>;
+    var breeds = ViewBag.Breeds as List<Dictionary<string, object?>>;
+}
+<form class="card border-0 shadow-sm mb-3" method="GET" id="reportFilters">
+    <div class="card-body row g-2 align-items-end">
+        <div class="col-md-2"><label class="form-label">From</label><input class="form-control" type="date" name="dateFrom" value="@(f?["dateFrom"])"/></div>
+        <div class="col-md-2"><label class="form-label">To</label><input class="form-control" type="date" name="dateTo" value="@(f?["dateTo"])"/></div>
+        <div class="col-md-3"><label class="form-label">Trainer</label>
+            <select class="form-select" name="trainerId"><option value="">All</option>
+            @if (trainers != null) { @foreach (var t in trainers) {
+                <option value="@t.Int("id")" @(f?["trainerId"]==t.Int("id").ToString()?"selected":"")>@t.Str("name")</option>
+            }}
+            </select></div>
+        <div class="col-md-2"><label class="form-label">Session Type</label>
+            <select class="form-select" name="sessionType"><option value="">All</option>
+            <option value="group" @(f?["sessionType"]=="group"?"selected":"")>Group</option>
+            <option value="individual" @(f?["sessionType"]=="individual"?"selected":"")>Individual</option>
+            </select></div>
+        <div class="col-md-2"><label class="form-label">Breed</label>
+            <select class="form-select" name="breed"><option value="">All</option>
+            @if (breeds != null) { @foreach (var b in breeds) {
+                <option value="@b.Str("breed")" @(f?["breed"]==b.Str("breed")?"selected":"")>@b.Str("breed")</option>
+            }}
+            </select></div>
+        <div class="col-md-1"><button class="btn btn-lts w-100">Go</button></div>
+    </div>
+</form>

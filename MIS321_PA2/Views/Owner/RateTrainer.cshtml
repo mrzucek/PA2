@@ -1,0 +1,16 @@
+@{ ViewBag.Title = "Rate Trainer"; var completed = ViewBag.CompletedBookings as List<Dictionary<string, object?>>; }
+<h1 class="h3 mb-3">Rate Trainer</h1>
+<div class="card border-0 shadow-sm"><div class="card-body">
+<form method="POST" action="/owner/reviews" class="row g-3">
+    <div class="col-md-4"><label class="form-label">Completed Session</label>
+    <select class="form-select" id="sessionTrainerPair" required>
+    @foreach (var b in completed!) { <option value="@b.Int("sessionId")|@b.Int("trainerId")">@b.Str("title") — @b.Str("trainerName")</option> }
+    </select><input type="hidden" name="sessionId" id="sessionId"/><input type="hidden" name="trainerId" id="trainerId"/></div>
+    <div class="col-md-2"><label class="form-label">Rating</label><select class="form-select" name="rating" required>
+    @for(int i=5;i>=1;i--){ <option value="@i">@i stars</option> }</select></div>
+    <div class="col-md-6"><label class="form-label">Comment</label><input class="form-control" name="comment" placeholder="Share training quality and results..."/></div>
+    <div class="col-md-12"><button class="btn btn-lts">Submit Review</button></div>
+</form></div></div>
+<script>
+const pair=document.getElementById("sessionTrainerPair");function syncPair(){const[s,t]=pair.value.split("|");document.getElementById("sessionId").value=s||"";document.getElementById("trainerId").value=t||"";}pair.addEventListener("change",syncPair);syncPair();
+</script>

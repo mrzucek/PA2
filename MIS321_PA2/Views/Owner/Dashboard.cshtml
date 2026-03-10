@@ -1,0 +1,21 @@
+@{ ViewBag.Title = "Owner Dashboard"; var bookings = ViewBag.UpcomingBookings as List<Dictionary<string, object?>>; }
+<div class="row g-4"><div class="col-lg-9">
+    <h1 class="h3 mb-3">Owner Dashboard</h1>
+    <div class="row g-3 mb-4">
+        <div class="col-md-4"><div class="card p-3 shadow-sm border-0"><small class="text-muted">Total Bookings</small><h3>@ViewBag.TotalBookings</h3></div></div>
+        <div class="col-md-4"><div class="card p-3 shadow-sm border-0"><small class="text-muted">Active Pets</small><h3>@ViewBag.ActivePets</h3></div></div>
+        <div class="col-md-4"><div class="card p-3 shadow-sm border-0"><small class="text-muted">Total Spending</small><h3>$@($"{ViewBag.TotalSpent:F2}")</h3></div></div>
+    </div>
+    <div class="card shadow-sm border-0"><div class="card-body"><h2 class="h5">Upcoming Bookings</h2>
+    @if (bookings?.Count == 0) { <p class="text-muted mb-0">No upcoming bookings yet.</p> } else {
+    <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Session</th><th>Trainer</th><th>Date</th><th>Status</th></tr></thead><tbody>
+    @foreach (var r in bookings!) {
+        <tr><td>@r.Str("title") <span class="badge text-bg-secondary text-capitalize">@r.Str("type")</span></td>
+        <td>@r.Str("trainerName")</td><td>@r.Str("date") @r.Str("startTime")</td>
+        <td><span class="badge badge-status-@r.Str("status") text-capitalize">@r.Str("status")</span></td></tr>
+    }
+    </tbody></table></div> }
+    </div></div>
+</div>
+@await Html.PartialAsync("_AdSidebar")
+</div>

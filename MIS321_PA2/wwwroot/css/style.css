@@ -1,0 +1,80 @@
+:root {
+    --lts-primary: #2c5f2d;
+    --lts-accent: #97bc62;
+    --lts-bg: #f5f5f5;
+    --lts-text: #333333;
+}
+
+body {
+    color: var(--lts-text);
+    background: var(--lts-bg);
+}
+
+.bg-cream {
+    background: var(--lts-bg);
+}
+
+.lts-nav {
+    background: var(--lts-primary);
+}
+
+.btn-lts {
+    background: var(--lts-primary);
+    color: #fff;
+    border: none;
+}
+
+.btn-lts:hover {
+    background: #224a23;
+    color: #fff;
+}
+
+.ad-image {
+    height: 120px;
+    object-fit: cover;
+}
+
+.badge-status-confirmed {
+    background: #198754;
+}
+
+.badge-status-canceled {
+    background: #dc3545;
+}
+
+.badge-status-completed {
+    background: #0d6efd;
+}
+
+.badge-status-pending {
+    background: #ffc107;
+    color: #1f1f1f;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+}
+
+.calendar-day {
+    min-height: 120px;
+    background: #fff;
+    border: 1px solid #ececec;
+    border-radius: 8px;
+    padding: 8px;
+}
+
+.calendar-day .date-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.calendar-event {
+    background: #eef5e7;
+    border-left: 3px solid var(--lts-accent);
+    margin-top: 4px;
+    padding: 4px;
+    font-size: 0.75rem;
+    border-radius: 4px;
+}

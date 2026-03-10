@@ -1,0 +1,14 @@
+@{ ViewBag.Title = "Trainer Profile"; var u = ViewBag.User as Dictionary<string, object?>; var pr = ViewBag.Profile as Dictionary<string, object?>; }
+<h1 class="h3 mb-3">Trainer Profile</h1>
+<div class="card border-0 shadow-sm"><div class="card-body">
+<form method="POST" action="/trainer/profile" class="row g-3">
+    <div class="col-md-6"><label class="form-label">First Name</label><input class="form-control" name="firstName" value="@u!.Str("firstName")" required/></div>
+    <div class="col-md-6"><label class="form-label">Last Name</label><input class="form-control" name="lastName" value="@u.Str("lastName")" required/></div>
+    <div class="col-md-6"><label class="form-label">Email</label><input class="form-control" value="@u.Str("email")" disabled/></div>
+    <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" name="phone" value="@u.Str("phone")"/></div>
+    <div class="col-md-12"><label class="form-label">Address</label><input class="form-control" name="address" value="@u.Str("address")"/></div>
+    <div class="col-md-12"><label class="form-label">Specialties</label><input class="form-control" name="specialties" value="@pr?.Str("specialties")"/></div>
+    <div class="col-md-12"><label class="form-label">Bio</label><textarea class="form-control" rows="3" name="bio">@pr?.Str("bio")</textarea></div>
+    <div class="col-md-12"><label class="form-label">Profile Image URL</label><input class="form-control" name="profileImage" value="@pr?.Str("profileImage")"/></div>
+    <div class="col-md-12"><button class="btn btn-lts">Save Profile</button></div>
+</form></div></div>

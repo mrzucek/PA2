@@ -1,0 +1,14 @@
+@{ ViewBag.Title = "Packages"; var packages = ViewBag.Packages as List<Dictionary<string, object?>>; var purchases = ViewBag.Purchases as List<Dictionary<string, object?>>; }
+<h1 class="h3 mb-3">Session Packages</h1>
+<div class="row g-4"><div class="col-lg-7"><div class="card border-0 shadow-sm"><div class="card-body"><h2 class="h5">Available Packages</h2>
+@foreach (var p in packages!) {
+<div class="border rounded p-3 mb-2"><h3 class="h6 mb-1">@p.Str("name")</h3>
+<p class="small text-muted mb-1">@p.Str("trainerName") • @p.Str("sessionTitle")</p>
+<p class="mb-2">$@($"{p.Dbl("totalPrice"):F2}") for @p.Int("sessionsIncluded") sessions (@($"{p.Dbl("discountPercent"):F0}")% off)</p>
+<form method="POST" action="/owner/packages/purchase"><input type="hidden" name="packageId" value="@p.Int("id")"/><button class="btn btn-sm btn-lts">Purchase</button></form></div>}
+</div></div></div>
+<div class="col-lg-5"><div class="card border-0 shadow-sm"><div class="card-body"><h2 class="h5">My Purchases</h2>
+<ul class="list-group list-group-flush">
+@foreach (var p in purchases!) {
+<li class="list-group-item d-flex justify-content-between"><div><strong>@p.Str("name")</strong><br/><small class="text-muted">Remaining: @p.Int("sessionsRemaining")</small></div><span>$@($"{p.Dbl("totalPrice"):F2}")</span></li>}
+</ul></div></div></div></div>

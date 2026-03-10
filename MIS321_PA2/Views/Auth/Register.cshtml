@@ -1,0 +1,14 @@
+@{ ViewBag.Title = "Register"; }
+<div class="row justify-content-center"><div class="col-lg-8"><div class="card shadow-sm border-0"><div class="card-body p-4">
+    <h2 class="h4 mb-3">Create account</h2>
+    <form method="POST" action="/auth/register" class="row g-3">
+        <div class="col-md-6"><label class="form-label">First name</label><input class="form-control" name="firstName" required/></div>
+        <div class="col-md-6"><label class="form-label">Last name</label><input class="form-control" name="lastName" required/></div>
+        <div class="col-md-6"><label class="form-label">Email</label><input class="form-control" type="email" name="email" required/></div>
+        <div class="col-md-6"><label class="form-label">Password</label><input class="form-control" type="password" name="password" minlength="8" required/></div>
+        <div class="col-md-6"><label class="form-label">Role</label><select class="form-select" name="role" required><option value="">Choose role</option><option value="owner">Pet Owner</option><option value="trainer">Trainer</option></select></div>
+        <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" name="phone"/></div>
+        <div class="col-12"><label class="form-label">Address</label><input class="form-control" name="address"/></div>
+        <div class="col-12"><button class="btn btn-lts">Create account</button> <a href="/auth/login" class="btn btn-outline-secondary ms-2">Back to login</a></div>
+    </form>
+</div></div></div></div>

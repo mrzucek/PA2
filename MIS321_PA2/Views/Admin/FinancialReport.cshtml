@@ -1,0 +1,8 @@
+@{ ViewBag.Title = "Financial Report"; var rows = ViewBag.Rows as List<Dictionary<string, object?>>; }
+<h1 class="h3 mb-3">Financial / Payout Report</h1>
+@await Html.PartialAsync("_ReportFilters")
+<div class="card border-0 shadow-sm"><div class="card-body table-responsive"><table class="table">
+<thead><tr><th>Trainer</th><th>Gross Earnings</th><th>LTS Commission</th><th>Net Payout Owed</th></tr></thead><tbody>
+@foreach(var r in rows!){<tr><td>@r.Str("trainerName")</td><td>$@($"{r.Dbl("grossEarnings"):F2}")</td>
+<td>$@($"{r.Dbl("commissionWithheld"):F2}")</td><td>$@($"{r.Dbl("netPayout"):F2}")</td></tr>}
+</tbody></table></div></div><script src="/js/reports.js"></script>

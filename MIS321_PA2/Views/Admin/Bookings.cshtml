@@ -1,0 +1,13 @@
+@{ ViewBag.Title = "Manage Bookings"; var bookings = ViewBag.Bookings as List<Dictionary<string, object?>>; }
+<h1 class="h3 mb-3">Manage Bookings</h1>
+@await Html.PartialAsync("_ReportFilters")
+<div class="card border-0 shadow-sm"><div class="card-body table-responsive"><table class="table align-middle">
+<thead><tr><th>Owner</th><th>Trainer</th><th>Session</th><th>Pet</th><th>Date</th><th>Status</th><th>Update</th></tr></thead><tbody>
+@foreach(var b in bookings!){<tr><td>@b.Str("ownerName")</td><td>@b.Str("trainerName")</td><td>@b.Str("title")</td>
+<td>@(b.IsNull("petName")?"-":b.Str("petName"))</td><td>@b.Str("date") @b.Str("startTime")</td>
+<td><span class="badge badge-status-@b.Str("status") text-capitalize">@b.Str("status")</span></td>
+<td><form method="POST" action="/admin/bookings/@b.Int("id")/status" class="d-flex gap-2">
+<select class="form-select form-select-sm" name="status">@foreach(var st in new[]{"confirmed","completed","canceled"}){<option value="@st" @(b.Str("status")==st?"selected":"")>@st</option>}</select>
+<button class="btn btn-sm btn-outline-primary">Save</button></form></td></tr>}
+</tbody></table></div></div>
+<script src="/js/reports.js"></script>

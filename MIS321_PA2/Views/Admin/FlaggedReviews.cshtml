@@ -1,0 +1,9 @@
+@{ ViewBag.Title = "Flagged Reviews"; var rows = ViewBag.Rows as List<Dictionary<string, object?>>; }
+<h1 class="h3 mb-3">Flagged Reviews (Admin Only)</h1>
+<div class="card border-0 shadow-sm"><div class="card-body table-responsive"><table class="table align-middle">
+<thead><tr><th>Owner</th><th>Trainer</th><th>Session</th><th>Rating</th><th>Comment</th><th>Flag Reason</th><th>Actions</th></tr></thead><tbody>
+@foreach(var r in rows!){<tr><td>@r.Str("ownerName")</td><td>@r.Str("trainerName")</td><td>@(r.IsNull("sessionTitle")?"-":r.Str("sessionTitle"))</td>
+<td>@r.Int("rating")</td><td>@(r.IsNull("comment")?"-":r.Str("comment"))</td><td>@(r.IsNull("flagReason")?"-":r.Str("flagReason"))</td>
+<td class="d-flex gap-2"><form method="POST" action="/admin/reviews/@r.Int("id")/unflag"><button class="btn btn-sm btn-outline-primary">Unflag</button></form>
+<form method="POST" action="/admin/reviews/@r.Int("id")/delete"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>}
+</tbody></table></div></div>

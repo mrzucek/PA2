@@ -1,0 +1,78 @@
+@{
+    var cu = ViewBag.CurrentUser as Dictionary<string, string>;
+    var role = cu?["role"];
+    var flash = ViewBag.Flash as string;
+    var flashType = ViewBag.FlashType as string;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@(ViewBag.Title != null ? $"{ViewBag.Title} | LTS" : "LTS")</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body class="bg-cream">
+    <nav class="navbar navbar-expand-lg navbar-dark lts-nav mb-4">
+        <div class="container">
+            <a class="navbar-brand fw-semibold" href="/">Legendary Training Services</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    @if (cu == null) {
+                        <li class="nav-item"><a class="nav-link" href="/auth/login">Login</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/auth/register">Register</a></li>
+                    }
+                    @if (role == "owner") {
+                        <li class="nav-item"><a class="nav-link" href="/owner/dashboard">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/owner/browse">Browse</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/owner/calendar">Calendar</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/owner/my-pets">My Pets</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/owner/packages">Packages</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/owner/my-bookings">Bookings</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/owner/rate-trainer">Rate</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/owner/profile">Profile</a></li>
+                    }
+                    @if (role == "trainer") {
+                        <li class="nav-item"><a class="nav-link" href="/trainer/dashboard">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/trainer/sessions">Sessions</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/trainer/schedule">Schedule</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/trainer/my-bookings">Bookings</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/trainer/profile">Profile</a></li>
+                    }
+                    @if (role == "admin") {
+                        <li class="nav-item"><a class="nav-link" href="/admin/dashboard">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/admin/bookings">Bookings</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/admin/revenue-report">Revenue</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/admin/trainer-report">Trainer Report</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/admin/financial-report">Payouts</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/admin/customer-report">Customers</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/admin/pet-report">Pets</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/admin/flagged-reviews">Flagged Reviews</a></li>
+                    }
+                    @if (cu != null) {
+                        <li class="nav-item"><a class="nav-link" href="/auth/logout">Logout</a></li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main class="container pb-5">
+        @if (!string.IsNullOrEmpty(flash)) {
+            <div class="alert alert-@flashType">@flash</div>
+        }
+        @RenderBody()
+    </main>
+    <footer class="border-top py-4 mt-auto bg-white">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <small class="text-muted">© @DateTime.Now.Year Legendary Training Services</small>
+            <small class="text-muted">Professional canine coaching, measurable progress.</small>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

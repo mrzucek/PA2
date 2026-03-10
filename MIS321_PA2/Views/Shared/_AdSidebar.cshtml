@@ -1,0 +1,15 @@
+@{ var ads = ViewBag.Ads as List<Dictionary<string, object?>>; }
+<aside class="col-lg-3">
+@if (ads?.Count > 0) {
+    @foreach (var ad in ads) {
+        <div class="card mb-3 shadow-sm border-0">
+            <img src="@ad.Str("imageURL")" class="card-img-top ad-image" alt="@ad.Str("productName")"/>
+            <div class="card-body py-2">
+                <small class="text-muted d-block mb-1">Sponsored</small>
+                <h6 class="card-title mb-1">@ad.Str("productName")</h6>
+                <a href="@ad.Str("linkURL")" target="_blank" class="stretched-link small text-decoration-none">Learn more</a>
+            </div>
+        </div>
+    }
+}
+</aside>

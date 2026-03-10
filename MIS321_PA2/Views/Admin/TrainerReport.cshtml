@@ -1,0 +1,9 @@
+@{ ViewBag.Title = "Trainer Offerings"; var rows = ViewBag.Rows as List<Dictionary<string, object?>>; }
+<h1 class="h3 mb-3">Trainer Offerings Report</h1>
+@await Html.PartialAsync("_ReportFilters")
+<div class="card border-0 shadow-sm"><div class="card-body table-responsive"><table class="table">
+<thead><tr><th>Trainer</th><th>Session</th><th>Type</th><th>Price</th><th>Enrollment</th><th>Schedules</th><th>Bookings</th></tr></thead><tbody>
+@foreach(var r in rows!){<tr><td>@r.Str("trainerName")</td><td>@r.Str("title")</td><td class="text-capitalize">@r.Str("type")</td>
+<td>$@($"{r.Dbl("price"):F2}")</td><td>@r.Int("minEnrollment") min / @r.Int("maxCapacity") max</td>
+<td><small>@(r.IsNull("scheduleList")?"-":r.Str("scheduleList"))</small></td><td>@r.Int("bookingCount")</td></tr>}
+</tbody></table></div></div><script src="/js/reports.js"></script>

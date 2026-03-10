@@ -1,0 +1,11 @@
+@{ ViewBag.Title = "My Bookings"; var bookings = ViewBag.Bookings as List<Dictionary<string, object?>>; }
+<h1 class="h3 mb-3">My Bookings</h1>
+<div class="card border-0 shadow-sm"><div class="card-body"><div class="table-responsive"><table class="table align-middle">
+<thead><tr><th>Session</th><th>Pet</th><th>Trainer</th><th>Date</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody>
+@foreach (var b in bookings!) {
+<tr><td>@b.Str("title") <span class="badge text-bg-secondary text-capitalize">@b.Str("type")</span></td>
+<td>@(b.IsNull("petName")?"-":b.Str("petName"))</td><td>@b.Str("trainerName")</td>
+<td>@b.Str("date") @b.Str("startTime")</td><td>$@($"{b.Dbl("paymentAmount"):F2}")</td>
+<td><span class="badge badge-status-@b.Str("status") text-capitalize">@b.Str("status")</span></td>
+<td>@if(b.Str("status")=="confirmed"){<form method="POST" action="/owner/bookings/@b.Int("id")/cancel"><button class="btn btn-sm btn-outline-danger">Cancel</button></form>}</td></tr>}
+</tbody></table></div></div></div>

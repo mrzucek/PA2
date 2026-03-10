@@ -1,0 +1,10 @@
+@{ ViewBag.Title = "Trainer Bookings"; var bookings = ViewBag.Bookings as List<Dictionary<string, object?>>; }
+<h1 class="h3 mb-3">Trainer Bookings</h1>
+<div class="card border-0 shadow-sm"><div class="card-body"><div class="table-responsive"><table class="table align-middle">
+<thead><tr><th>Owner</th><th>Pet</th><th>Session</th><th>Date</th><th>Status</th><th>Amount</th></tr></thead><tbody>
+@foreach(var b in bookings!){<tr><td>@b.Str("ownerName")</td>
+<td>@(b.IsNull("petName")?"-":b.Str("petName")) <small class="text-muted">@b.Str("breed")</small></td>
+<td>@b.Str("title")</td><td>@b.Str("date") @b.Str("startTime") - @b.Str("endTime")</td>
+<td><span class="badge badge-status-@b.Str("status") text-capitalize">@b.Str("status")</span></td>
+<td>$@($"{b.Dbl("paymentAmount"):F2}")</td></tr>}
+</tbody></table></div></div></div>
